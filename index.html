@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vajson India — Offset & Flexo Inks, Chemicals & Printing Blankets</title>
+<meta name="description" content="Vajson India — Mohali-based distributor of offset & flexo printing inks, offset chemicals and printing blankets since 2018.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='none' stroke='%2300aeef' stroke-width='6'/%3E%3Cline x1='50' y1='6' x2='50' y2='94' stroke='%23ec008c' stroke-width='5'/%3E%3Cline x1='6' y1='50' x2='94' y2='50' stroke='%23ffd400' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0f12;
+    --bg-soft:#111418;
+    --panel:#15181c;
+    --panel-2:#1a1e23;
+    --border:rgba(243,239,227,0.09);
+    --border-strong:rgba(243,239,227,0.18);
+    --paper:#f3efe3;
+    --muted:#93989f;
+    --cyan:#00aeef;
+    --magenta:#ec008c;
+    --yellow:#ffd400;
+    --key:#c9cdd2;
+    --maxw:1180px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--paper);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(circle, rgba(243,239,227,0.05) 1px, transparent 1px);
+    background-size:14px 14px;
+  }
+  img,canvas{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  h1,h2,h3{font-family:var(--display); line-height:1.12; letter-spacing:-0.01em;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  section{position:relative;}
+  ::selection{background:var(--cyan); color:#06070a;}
+  :focus-visible{outline:2px solid var(--cyan); outline-offset:3px; border-radius:3px;}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:flex; align-items:center; gap:10px;
+  }
+
+  /* ---------- registration mark icon ---------- */
+  .regmark{flex:none; width:16px; height:16px;}
+  .regmark circle, .regmark line{stroke-width:6;}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:13px 26px;
+    font-family:var(--mono);
+    font-size:0.85rem;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    border-radius:3px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+  }
+  .btn-primary{background:var(--paper); color:#0d0f12;}
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 10px 24px rgba(0,174,239,0.18);}
+  .btn-ghost{border-color:var(--border-strong); color:var(--paper);}
+  .btn-ghost:hover{transform:translateY(-3px); border-color:var(--cyan); color:var(--cyan);}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    backdrop-filter:blur(10px);
+    background:rgba(13,15,18,0.72);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:700; font-size:1.05rem; letter-spacing:0.01em;}
+  .logo .regmark{width:22px; height:22px;}
+  .navlinks{display:flex; gap:34px; font-family:var(--mono); font-size:0.82rem; text-transform:uppercase; letter-spacing:0.06em;}
+  .navlinks a{color:var(--muted); position:relative; padding-bottom:4px; transition:color .2s ease;}
+  .navlinks a:hover{color:var(--paper);}
+  .navlinks a::after{content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--cyan); transition:width .25s ease;}
+  .navlinks a:hover::after{width:100%;}
+  .nav-cta{display:none;}
+  .burger{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;}
+  .burger span{width:22px; height:2px; background:var(--paper);}
+  .mobile-menu{display:none; flex-direction:column; gap:18px; padding:20px 28px 26px; border-top:1px solid var(--border); font-family:var(--mono); text-transform:uppercase; font-size:0.85rem;}
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{color:var(--muted);}
+
+  @media (max-width:860px){
+    .navlinks{display:none;}
+    .burger{display:flex;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; align-items:center;
+    padding-top:120px; padding-bottom:60px;
+    position:relative;
+  }
+  .hero-inner{
+    max-width:var(--maxw); margin:0 auto; padding:0 28px;
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px; align-items:center; width:100%;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5vw, 3.7rem);
+    margin:18px 0 22px;
+  }
+  .hero h1 .ic{color:var(--cyan);}
+  .hero h1 .im{color:var(--magenta);}
+  .hero h1 .iy{color:var(--yellow);}
+  .hero p.lead{
+    color:var(--muted); font-size:1.08rem; max-width:480px; margin-bottom:34px;
+  }
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap;}
+  .hero-3d-wrap{
+    position:relative; height:440px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    background:radial-gradient(circle at 50% 45%, rgba(0,174,239,0.07), transparent 60%);
+    overflow:hidden;
+  }
+  #hero3d{width:100%; height:100%;}
+  .hero-3d-tag{
+    position:absolute; bottom:14px; left:14px; right:14px;
+    display:flex; justify-content:space-between;
+    font-family:var(--mono); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--muted); pointer-events:none;
+  }
+  .hero-3d-tag span.c{color:var(--cyan);} .hero-3d-tag span.m{color:var(--magenta);} .hero-3d-tag span.y{color:var(--yellow);}
+
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-3d-wrap{height:320px; order:-1;}
+    .hero{padding-top:110px;}
+  }
+
+  /* ---------- section heading ---------- */
+  .section-head{max-width:640px; margin-bottom:54px;}
+  .section-head h2{font-size:clamp(1.8rem, 3.4vw, 2.5rem); margin-top:14px;}
+  .section-head p{color:var(--muted); margin-top:14px; font-size:1.02rem;}
+  .divider{
+    display:flex; align-items:center; gap:14px; margin:90px 0 0;
+    color:var(--muted); font-family:var(--mono); font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase;
+  }
+  .divider .line{flex:1; height:1px; background:var(--border);}
+
+  section.pad{padding:90px 0;}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:start;}
+  .about-grid p{color:var(--muted); margin-bottom:16px; font-size:1.02rem;}
+  .about-card{
+    background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:32px;
+  }
+  .about-card .row{display:flex; justify-content:space-between; padding:16px 0; border-bottom:1px solid var(--border); font-size:0.95rem;}
+  .about-card .row:last-child{border-bottom:none;}
+  .about-card .row .k{color:var(--muted); font-family:var(--mono); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em;}
+  .about-card .row .v{font-weight:600; text-align:right;}
+  @media (max-width:880px){.about-grid{grid-template-columns:1fr;}}
+
+  /* ---------- products: tilt cards ---------- */
+  .product-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media (max-width:920px){.product-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.product-grid{grid-template-columns:1fr;}}
+
+  .tilt{perspective:900px;}
+  .tilt-inner{
+    background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:30px 26px;
+    height:100%; transition:transform .15s ease-out, border-color .2s ease, box-shadow .2s ease;
+    will-change:transform;
+    transform-style:preserve-3d;
+  }
+  .tilt-inner:hover{border-color:var(--border-strong); box-shadow:0 18px 40px rgba(0,0,0,0.35);}
+  .tilt-inner .swatch{width:38px; height:38px; border-radius:50%; margin-bottom:22px;}
+  .tilt-inner h3{font-size:1.18rem; margin-bottom:10px;}
+  .tilt-inner p{color:var(--muted); font-size:0.95rem;}
+  .swatch.c{background:var(--cyan);} .swatch.m{background:var(--magenta);} .swatch.y{background:var(--yellow);} .swatch.k{background:var(--key);}
+  .swatch.gradient{background:conic-gradient(var(--cyan),var(--magenta),var(--yellow),var(--key),var(--cyan));}
+
+  /* ---------- milestones ---------- */
+  .mile-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media (max-width:880px){.mile-grid{grid-template-columns:1fr;}}
+  .mile-card{
+    background:var(--panel); border:1px solid var(--border); border-top:3px solid var(--cyan);
+    border-radius:6px; padding:30px 26px;
+    opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease;
+  }
+  .mile-card.visible{opacity:1; transform:translateY(0);}
+  .mile-card:nth-child(2){border-top-color:var(--magenta);}
+  .mile-card:nth-child(3){border-top-color:var(--yellow);}
+  .mile-card .stat{font-family:var(--display); font-size:2.6rem; font-weight:700;}
+  .mile-card .stat-label{font-family:var(--mono); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin:8px 0 16px;}
+  .mile-card p{color:var(--muted); font-size:0.92rem;}
+
+  /* ---------- whats next ---------- */
+  .next-list{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:6px;}
+  @media (max-width:880px){.next-list{grid-template-columns:1fr;}}
+  .next-item{
+    border:1px dashed var(--border-strong); border-radius:6px; padding:24px 22px;
+    display:flex; align-items:center; gap:14px;
+    font-family:var(--mono); font-size:0.95rem; letter-spacing:0.02em; text-transform:uppercase;
+  }
+  .next-item .regmark{width:20px; height:20px; flex:none;}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  @media (max-width:880px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-card{background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:34px;}
+  .contact-card .label{font-family:var(--mono); font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--cyan); margin-bottom:8px;}
+  .contact-card .value{font-size:1.08rem; margin-bottom:30px; line-height:1.55;}
+  .contact-card .value:last-of-type{margin-bottom:0;}
+  .contact-card a.link{border-bottom:1px solid var(--border-strong); padding-bottom:2px; transition:border-color .2s ease, color .2s ease;}
+  .contact-card a.link:hover{color:var(--cyan); border-color:var(--cyan);}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--border); padding:30px 0; }
+  .footer-inner{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+    font-family:var(--mono); font-size:0.76rem; color:var(--muted); letter-spacing:0.04em;}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0; transform:translateY(20px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.visible{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal, .mile-card{transition:none; opacity:1; transform:none;}
+    .tilt-inner{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top">
+      <svg class="regmark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#00aeef"/><line x1="50" y1="6" x2="50" y2="94" stroke="#ec008c"/><line x1="6" y1="50" x2="94" y2="50" stroke="#ffd400"/></svg>
+      VAJSON INDIA
+    </a>
+    <nav class="navlinks">
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#milestones">Milestones</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#milestones">Milestones</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">
+          <svg class="regmark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#00aeef"/><line x1="50" y1="6" x2="50" y2="94" stroke="#ec008c"/><line x1="6" y1="50" x2="94" y2="50" stroke="#ffd400"/></svg>
+          Est. 2018 — Mohali, Punjab
+        </div>
+        <h1>Where every <span class="ic">c</span><span class="im">o</span><span class="iy">l</span>or lines up.</h1>
+        <p class="lead">Vajson India distributes offset &amp; flexo printing inks, offset chemicals and rubber printing blankets to press rooms across the Chandigarh tricity region — built for printers who can't afford a misregister.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#products">View Our Products</a>
+          <a class="btn btn-ghost" href="#contact">Talk to Our Team</a>
+        </div>
+      </div>
+      <div class="hero-3d-wrap">
+        <div id="hero3d"></div>
+        <div class="hero-3d-tag"><span class="c">CYAN</span><span class="m">MAGENTA</span><span class="y">YELLOW</span><span>KEY</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="about">
+    <div class="wrap">
+      <div class="divider"><div class="line"></div>About Us<div class="line"></div></div>
+      <div class="section-head" style="margin-top:26px;">
+        <h2>A trusted name in the printing trade since 2018.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>Established in 2018, Vajson India is a trusted name in the printing industry, specialising in the distribution of high-quality offset printing inks and printing solutions. Based in Manauli, Mohali — part of the Chandigarh tricity — we've built a reputation for reliable products, attentive service and customer-focused solutions for businesses across the region.</p>
+          <p>Years of industry experience and a commitment to excellence have made Vajson India a dependable partner for printing professionals. Our focus on quality, timely service and customer satisfaction has helped us build long-lasting relationships with the printers we supply.</p>
+          <p>Our vision is to become a leading provider of printing ink solutions by holding to the highest standards of quality, trust and service excellence — while continuing to expand what we offer a growing customer base.</p>
+        </div>
+        <div class="about-card reveal">
+          <div class="row"><span class="k">Founded</span><span class="v">2018</span></div>
+          <div class="row"><span class="k">Headquarters</span><span class="v">Manauli, Mohali, Punjab</span></div>
+          <div class="row"><span class="k">Region served</span><span class="v">Chandigarh Tricity & beyond</span></div>
+          <div class="row"><span class="k">Core trade</span><span class="v">Offset & Flexo Inks, Chemicals, Blankets</span></div>
+          <div class="row"><span class="k">Reputation</span><span class="v">5-Star Customer Rated</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="products">
+    <div class="wrap">
+      <div class="divider"><div class="line"></div>Products &amp; Services<div class="line"></div></div>
+      <div class="section-head" style="margin-top:26px;">
+        <h2>Everything a press room needs, in one supply line.</h2>
+        <p>Our products are carefully selected for consistent performance, reliability and value for money — backed by a team that's always on hand for guidance and support.</p>
+      </div>
+      <div class="product-grid">
+        <div class="tilt"><div class="tilt-inner">
+          <div class="swatch c"></div>
+          <h3>Offset Printing Inks</h3>
+          <p>High-quality offset inks distributed for consistent colour, fast drying and dependable run-after-run performance.</p>
+        </div></div>
+        <div class="tilt"><div class="tilt-inner">
+          <div class="swatch m"></div>
+          <h3>Flexo Inks</h3>
+          <p>Flexographic ink supply for packaging and label printers who need reliable adhesion and vibrant lay-down.</p>
+        </div></div>
+        <div class="tilt"><div class="tilt-inner">
+          <div class="swatch y"></div>
+          <h3>Offset Chemicals</h3>
+          <p>A full range of offset chemicals — fountain solutions, washes and additives — to keep every plate run clean.</p>
+        </div></div>
+        <div class="tilt"><div class="tilt-inner">
+          <div class="swatch k"></div>
+          <h3>Printing Blankets</h3>
+          <p>Rubber printing blankets built for accurate impression transfer and a longer life on press.</p>
+        </div></div>
+        <div class="tilt"><div class="tilt-inner">
+          <div class="swatch gradient"></div>
+          <h3>Customised Ink Solutions</h3>
+          <p>Tailored ink solutions formulated around your stock, substrate and finish — matched to your exact job.</p>
+        </div></div>
+        <div class="tilt"><div class="tilt-inner">
+          <div class="swatch" style="background:transparent; border:2px solid var(--border-strong);"></div>
+          <h3>Product Guidance & Support</h3>
+          <p>An experienced team on call for product guidance, queries and professional support — start to finish.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="milestones">
+    <div class="wrap">
+      <div class="divider"><div class="line"></div>Our Milestones<div class="line"></div></div>
+      <div class="section-head" style="margin-top:26px;">
+        <h2>The proof, run to date.</h2>
+      </div>
+      <div class="mile-grid">
+        <div class="mile-card reveal">
+          <div class="stat" data-count="5" data-suffix="-Star">0</div>
+          <div class="stat-label">Customer Rating</div>
+          <p>Vajson's core achievement is its reputation for customer satisfaction — built on long-term relationships and top-quality goods.</p>
+        </div>
+        <div class="mile-card reveal">
+          <div class="stat" data-text="✓">Trusted</div>
+          <div class="stat-label">Reliable Wholesaler</div>
+          <p>Established as a reliable wholesaler and distributor of offset & flexo inks, offset chemicals and rubber blankets.</p>
+        </div>
+        <div class="mile-card reveal">
+          <div class="stat" data-count="10" data-prefix="₹" data-suffix=" Cr">₹0 Cr</div>
+          <div class="stat-label">Revenue — June 2026</div>
+          <p>Ten crore in revenue as of June 2026, and climbing with every press room we supply.</p>
+        </div>
+      </div>
+
+      <div class="divider" style="margin-top:70px;"><div class="line"></div>What's Next<div class="line"></div></div>
+      <div class="next-list">
+        <div class="next-item">
+          <svg class="regmark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#00aeef"/><line x1="50" y1="6" x2="50" y2="94" stroke="#00aeef"/><line x1="6" y1="50" x2="94" y2="50" stroke="#00aeef"/></svg>
+          ₹100 Cr Revenue
+        </div>
+        <div class="next-item">
+          <svg class="regmark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#ec008c"/><line x1="50" y1="6" x2="50" y2="94" stroke="#ec008c"/><line x1="6" y1="50" x2="94" y2="50" stroke="#ec008c"/></svg>
+          Customer Before Self
+        </div>
+        <div class="next-item">
+          <svg class="regmark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#ffd400"/><line x1="50" y1="6" x2="50" y2="94" stroke="#ffd400"/><line x1="6" y1="50" x2="94" y2="50" stroke="#ffd400"/></svg>
+          Rise Beyond Imagination
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="contact">
+    <div class="wrap">
+      <div class="divider"><div class="line"></div>Contact Us<div class="line"></div></div>
+      <div class="section-head" style="margin-top:26px;">
+        <h2>Let's get your press room supplied.</h2>
+        <p>Reach out for product guidance, pricing or to set up a regular supply line.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <div class="label">Email Address</div>
+          <div class="value"><a class="link" href="mailto:vajsonindia@gmail.com">vajsonindia@gmail.com</a></div>
+          <div class="label">Mailing Address</div>
+          <div class="value">Plot No. 1409, Vajson India,<br>Sector 82, JLPL Industrial Area,<br>Sahibzada Ajit Singh Nagar, Manauli,<br>Mohali – 140306, Punjab</div>
+        </div>
+        <div class="contact-card reveal">
+          <div class="label">Visit Us</div>
+          <div class="value">Open in Maps for directions to our Manauli, Mohali facility in the JLPL Industrial Area.</div>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Vajson+India+Plot+No+1409+Sector+82+JLPL+Industrial+Area+Sahibzada+Ajit+Singh+Nagar+Manauli+Mohali+140306+Punjab" target="_blank" rel="noopener">Get Directions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Vajson India · Manauli, Mohali, Punjab</span>
+    <span>Offset & Flexo Inks · Offset Chemicals · Printing Blankets</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  // ---------- mobile menu ----------
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+  }));
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- scroll reveal ----------
+  const revealEls = document.querySelectorAll('.reveal, .mile-card');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+
+  // ---------- counters ----------
+  const counters = document.querySelectorAll('.stat[data-count]');
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseFloat(el.dataset.count);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const duration = 1200;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = Math.round(eased * target);
+        el.textContent = prefix + val + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      if (prefersReducedMotion){
+        el.textContent = prefix + target + suffix;
+      } else {
+        requestAnimationFrame(tick);
+      }
+      counterIO.unobserve(el);
+    });
+  }, {threshold:0.4});
+  counters.forEach(el => counterIO.observe(el));
+
+  // ---------- tilt cards ----------
+  if (!prefersReducedMotion){
+    document.querySelectorAll('.tilt').forEach(card => {
+      const inner = card.querySelector('.tilt-inner');
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        inner.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        inner.style.transform = 'rotateY(0deg) rotateX(0deg) translateY(0)';
+      });
+    });
+  }
+
+  // ---------- three.js hero scene ----------
+  (function initHero3D(){
+    const container = document.getElementById('hero3d');
+    if (!container || typeof THREE === 'undefined') return;
+
+    let scene, camera, renderer, group, mouseX = 0, mouseY = 0;
+
+    try {
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 0.6, 6.4);
+
+      renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      container.appendChild(renderer.domElement);
+
+      const ambient = new THREE.AmbientLight(0xffffff, 0.55);
+      scene.add(ambient);
+      const key = new THREE.PointLight(0xffffff, 1.1, 30);
+      key.position.set(4, 5, 6);
+      scene.add(key);
+      const rim = new THREE.PointLight(0x00aeef, 0.7, 30);
+      rim.position.set(-5, -3, 4);
+      scene.add(rim);
+
+      group = new THREE.Group();
+      scene.add(group);
+
+      // central key plate
+      const centerGeo = new THREE.IcosahedronGeometry(0.62, 1);
+      const centerMat = new THREE.MeshStandardMaterial({ color:0x14171b, metalness:0.6, roughness:0.35 });
+      const center = new THREE.Mesh(centerGeo, centerMat);
+      group.add(center);
+
+      // registration ring
+      const ringGeo = new THREE.TorusGeometry(2.1, 0.012, 16, 100);
+      const ringMat = new THREE.MeshBasicMaterial({ color:0xf3efe3, transparent:true, opacity:0.18 });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = Math.PI / 2.4;
+      group.add(ring);
+
+      // ink colour orbit spheres
+      const inkColors = [0x00aeef, 0xec008c, 0xffd400, 0xc9cdd2];
+      const pivots = [];
+      inkColors.forEach((color, i) => {
+        const pivot = new THREE.Group();
+        pivot.rotation.y = (Math.PI / 2) * i;
+        pivot.rotation.x = 0.5;
+        const sphGeo = new THREE.SphereGeometry(0.34, 32, 32);
+        const sphMat = new THREE.MeshStandardMaterial({ color:color, metalness:0.25, roughness:0.3, emissive:color, emissiveIntensity:0.12 });
+        const sphere = new THREE.Mesh(sphGeo, sphMat);
+        sphere.position.set(1.9, 0, 0);
+        pivot.add(sphere);
+        group.add(pivot);
+        pivots.push({ pivot, speed: 0.004 + i * 0.0012, sphere, phase: i });
+      });
+
+      function onResize(){
+        const w = container.clientWidth, h = container.clientHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+      window.addEventListener('resize', onResize);
+
+      container.addEventListener('mousemove', (e) => {
+        const rect = container.getBoundingClientRect();
+        mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        mouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      });
+
+      let clock = new THREE.Clock();
+
+      function animate(){
+        if (prefersReducedMotion){
+          renderer.render(scene, camera);
+          return;
+        }
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+
+        group.rotation.y += 0.0026;
+        group.rotation.x += (mouseY * 0.18 - group.rotation.x) * 0.04;
+        group.rotation.z += (-mouseX * 0.12 - group.rotation.z) * 0.04;
+
+        pivots.forEach(p => {
+          p.pivot.rotation.y += p.speed;
+          p.sphere.position.y = Math.sin(t * 0.8 + p.phase * 2) * 0.18;
+        });
+
+        center.rotation.y += 0.003;
+        center.rotation.x += 0.0015;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    } catch (err) {
+      container.innerHTML = '';
+    }
+  })();
+</script>
+
+</body>
+</html>
